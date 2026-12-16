@@ -1,0 +1,40 @@
+name: Game or launcher report
+description: Report a problem or share a full-team playtest.
+title: "[Campaign] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove join codes, Steam IDs, names and IP addresses. Do not attach raw logs.
+        Use [private reporting](https://github.com/krivokhatko/left4dead2-campaign6/security/advisories/new) for security problems.
+  - type: dropdown
+    id: host
+    attributes:
+      label: How did you play?
+      options:
+        - Windows listen server
+        - Windows dedicated server
+        - Linux dedicated server
+        - Guest only
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Campaign6 version and Steam build
+      placeholder: "v1.0.0, client 26770911, server 26770943"
+    validations:
+      required: true
+  - type: input
+    id: team
+    attributes:
+      label: Campaign, chapter, human players and bots
+      placeholder: "No Mercy Rooftop, 5 humans and 1 bot"
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you try, what did you expect, and what happened?
+      description: For UI reports include resolution. For a completed run include the number of survivors rescued.
+    validations:
+      required: true

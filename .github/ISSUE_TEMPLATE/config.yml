@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Player guide
+    url: https://github.com/krivokhatko/left4dead2-campaign6/blob/main/README.md#play-on-windows
+    about: Check setup, invites and Steam compatibility before you send a report.
+  - name: Security problem
+    url: https://github.com/krivokhatko/left4dead2-campaign6/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title desc">
+  <title id="title">Campaign6 · Survivors: 6</title>
+  <desc id="desc">A flashlight lights a safe room wall. Black spray paint reads SURVIVORS 4. The 4 is crossed out in red and a large red 6 is painted next to it. Beside the wall: Campaign6, three, five or six survivors, all 14 campaigns.</desc>
+  <defs>
+    <path id="sS" d="M50 16C42 2 14 0 10 22 7 44 50 50 50 74 50 98 20 102 8 86"/>
+    <path id="sU" d="M8 0V66C8 106 52 106 52 66V0"/>
+    <path id="sR" d="M10 100V2H30C54 2 54 48 30 50H10M30 50 54 100"/>
+    <path id="sV" d="M5 0 30 100 55 0"/>
+    <path id="sI" d="M30 0V100"/>
+    <path id="sO" d="M30 2C4 2 4 98 30 98 56 98 56 2 30 2Z"/>
+    <path id="s4" d="M44 100V0L6 66H58"/>
+    <path id="s6" d="M48 10C22-4 6 36 6 66 6 108 54 108 54 68 54 36 12 36 7 62"/>
+    <path id="bC" fill-rule="evenodd" d="M0 12 12 0H51L63 12V32H41V20H22V80H41V68H63V88L51 100H12L0 88Z"/>
+    <path id="bA" fill-rule="evenodd" d="M0 100V12L12 0H51L63 12V100H41V66H22V100ZM22 20V46H41V20Z"/>
+    <path id="bM" fill-rule="evenodd" d="M0 100V0H22L40 36 58 0H80V100H59V40L45 68H35L21 40V100Z"/>
+    <path id="bP" fill-rule="evenodd" d="M0 100V0H51L63 12V50L51 62H22V100ZM22 20V42H41V20Z"/>
+    <path id="bI" fill-rule="evenodd" d="M0 0H22V100H0Z"/>
+    <path id="bG" fill-rule="evenodd" d="M0 12 12 0H51L63 12V32H41V20H22V80H41V60H32V42H63V88L51 100H12L0 88Z"/>
+    <path id="bN" fill-rule="evenodd" d="M0 100V0H19L43 52V0H63V100H43L20 48V100Z"/>
+    <path id="b6" fill-rule="evenodd" d="M0 12 12 0H51L63 12V30H41V20H22V38H51L63 50V88L51 100H12L0 88ZM22 58V80H41V58Z"/>
+    <pattern id="blocks" width="112" height="104" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#1b2112" stroke-opacity=".6" stroke-width="2.4" d="M0 1H112M0 53H112M1 1V53M57 53V105"/>
+      <path fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="1.2" d="M0 3.4H112M0 55.4H112M3.4 3V53M59.4 55V104"/>
+    </pattern>
+    <radialGradient id="hot" gradientUnits="userSpaceOnUse" cx="430" cy="236" r="330">
+      <stop stop-color="#fffde6" stop-opacity=".72"/><stop offset=".24" stop-color="#fbf8d4" stop-opacity=".5"/>
+      <stop offset=".5" stop-color="#eef0c0" stop-opacity=".2"/><stop offset=".58" stop-color="#eef0c0" stop-opacity=".24"/>
+      <stop offset=".72" stop-color="#e6ecb6" stop-opacity=".08"/><stop offset="1" stop-color="#e6ecb6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dark" gradientUnits="userSpaceOnUse" cx="430" cy="236" r="560" gradientTransform="translate(430 236) scale(1 .8) translate(-430 -236)">
+      <stop stop-color="#040a04" stop-opacity="0"/><stop offset=".42" stop-color="#040a04" stop-opacity=".03"/>
+      <stop offset=".58" stop-color="#040a04" stop-opacity=".3"/><stop offset=".66" stop-color="#040a04" stop-opacity=".5"/>
+      <stop offset=".8" stop-color="#040a04" stop-opacity=".84"/><stop offset="1" stop-color="#040a04" stop-opacity=".95"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop offset=".6" stop-color="#040a04" stop-opacity="0"/><stop offset=".74" stop-color="#040a04" stop-opacity=".7"/>
+    </linearGradient>
+    <radialGradient id="green" gradientUnits="userSpaceOnUse" cx="1040" cy="262" r="330" gradientTransform="translate(1040 262) scale(1 .78) translate(-1040 -262)">
+      <stop stop-color="#2f9a2a" stop-opacity=".34"/><stop offset=".55" stop-color="#1d6a1c" stop-opacity=".16"/><stop offset="1" stop-color="#1d6a1c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="stain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".007 .012" numOctaves="3" seed="4"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -.62"/>
+    </filter>
+    <filter id="grit" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 -.5"/>
+    </filter>
+    <filter id="spray" x="-12%" y="-12%" width="124%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="wave"/>
+      <feDisplacementMap in="SourceGraphic" in2="wave" scale="7" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feGaussianBlur in="rough" stdDeviation="1.2" result="core"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="1" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 0 0 0 -.12" result="pores"/>
+      <feComposite in="core" in2="pores" operator="in" result="paint"/>
+      <feGaussianBlur in="rough" stdDeviation="8"/>
+      <feComponentTransfer result="mist"><feFuncA type="linear" slope=".42"/></feComponentTransfer>
+      <feMerge><feMergeNode in="mist"/><feMergeNode in="paint"/></feMerge>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="21"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.2 0 0 0 -.52"/>
+    </filter>
+    <clipPath id="frame"><rect width="1280" height="520" rx="16"/></clipPath>
+    <style>
+      text { font-family: 'Segoe UI','Helvetica Neue',Arial,sans-serif; font-weight: 700 }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <!-- Safe room wall: painted blocks, darker below the line. -->
+    <rect width="1280" height="520" fill="#97a366"/>
+    <rect y="412" width="1280" height="108" fill="#5c6643"/>
+    <rect y="408" width="1280" height="5" fill="#2f3722" opacity=".85"/>
+    <rect width="1280" height="520" fill="url(#blocks)"/>
+    <rect width="1280" height="520" filter="url(#stain)" opacity=".5"/>
+    <rect width="1280" height="520" filter="url(#grit)" opacity=".4"/>
+    <rect width="1280" height="520" fill="url(#hot)"/>
+
+    <!-- Black spray paint: the old count. -->
+    <g fill="none" stroke="#0a0c07" stroke-linecap="round" stroke-linejoin="round" filter="url(#spray)">
+      <g stroke-width="20" transform="rotate(-1.6 132 158)">
+        <use xlink:href="#sS" transform="translate(120.2 60.7) rotate(1 28.2 48.6) scale(0.972)"/>
+        <use xlink:href="#sU" transform="translate(186.4 65.5) rotate(-1.6 28 46.6) scale(0.932)"/>
+        <use xlink:href="#sR" transform="translate(250.4 62.7) rotate(0.8 30.3 47.4) scale(0.948)"/>
+        <use xlink:href="#sV" transform="translate(321.7 62.2) rotate(-0.7 29.1 48.5) scale(0.971)"/>
+        <use xlink:href="#sI" transform="translate(371 61.4) rotate(-0.3 29 48.4) scale(0.967)"/>
+        <use xlink:href="#sV" transform="translate(420.2 61.8) rotate(-1 28.9 48.2) scale(0.964)"/>
+        <use xlink:href="#sO" transform="translate(488.5 61.9) rotate(-0.8 29.2 48.7) scale(0.973)"/>
+        <use xlink:href="#sR" transform="translate(552.5 60.9) rotate(1.1 30.9 48.2) scale(0.964)"/>
+        <use xlink:href="#sS" transform="translate(622.3 67.3) rotate(1 26.7 46) scale(0.919)"/>
+      </g>
+      <g stroke-width="13.5">
+        <use xlink:href="#s4" transform="translate(193.5 190) scale(2.08)"/>
+      </g>
+      <!-- A tally of six. -->
+      <path stroke-width="8" d="M668 292 664 368M690 288 688 366M712 292 712 370M735 290 737 366M650 352 756 300M772 290 774 368"/>
+    </g>
+
+    <!-- Red paint: the count is now six. -->
+    <g fill="none" stroke="#c9211b" stroke-linecap="round" stroke-linejoin="round" filter="url(#spray)">
+      <path stroke-width="17" d="M172 380 388 214"/>
+      <path stroke-width="12" d="M214 236 352 372"/>
+      <g stroke-width="14.5" transform="rotate(-4 510 290)">
+        <use xlink:href="#s6" transform="translate(438 166) scale(2.34)"/>
+      </g>
+      <!-- Runs and spatter. -->
+      <path stroke-width="8" d="M478 404V464M552 400V438M300 290V340"/>
+      <path stroke-width="5.5" d="M506 406V488M270 310V354"/>
+      <path fill="#c9211b" stroke="none" d="M478 462a6 6 0 1 0 .1 0ZM506 487a4.6 4.6 0 1 0 .1 0ZM552 437a5.6 5.6 0 1 0 .1 0ZM300 339a5.4 5.4 0 1 0 .1 0ZM270 353a4 4 0 1 0 .1 0ZM408 224a4 4 0 1 0 .1 0ZM424 204a2.4 2.4 0 1 0 .1 0ZM398 192a3 3 0 1 0 .1 0ZM150 398a3.4 3.4 0 1 0 .1 0ZM140 372a2 2 0 1 0 .1 0ZM606 236a3.2 3.2 0 1 0 .1 0ZM622 262a2 2 0 1 0 .1 0ZM596 208a2.2 2.2 0 1 0 .1 0Z"/>
+    </g>
+
+    <!-- Darkness outside the flashlight, with the green of the game. -->
+    <rect width="1280" height="520" fill="url(#dark)"/>
+    <rect width="1280" height="520" fill="url(#fade)"/>
+    <rect width="1280" height="520" fill="url(#green)"/>
+
+    <!-- Title block. -->
+    <g transform="translate(838 146)">
+      <path fill="#c9211b" d="M0 0h34v5H0z"/>
+      <text x="46" y="9" font-size="15" letter-spacing="3.2" fill="#cfd3bb" textLength="350" lengthAdjust="spacing">LEFT 4 DEAD 2 · CAMPAIGN CO-OP</text>
+      <g transform="translate(0 34) scale(0.655)">
+        <g fill="#f5f2e0"><use xlink:href="#bC" x="0"/><use xlink:href="#bA" x="71"/><use xlink:href="#bM" x="142"/><use xlink:href="#bP" x="230"/><use xlink:href="#bA" x="301"/><use xlink:href="#bI" x="372"/><use xlink:href="#bG" x="402"/><use xlink:href="#bN" x="473"/></g>
+        <use xlink:href="#b6" x="546" fill="#d92a20"/>
+        <path fill="#061006" d="M-4 31 150 17 2 36ZM190 71l96-7-60 10ZM402 22l52-5-70 9ZM455 88l120-9-100 13Z"/>
+      </g>
+      <text y="142" font-size="23" fill="#f5f2e0" textLength="398" lengthAdjust="spacingAndGlyphs">3, 5 or 6 survivors. All 14 campaigns.</text>
+      <g transform="translate(0 178)">
+        <g transform="translate(0 0)"><rect width="36" height="36" rx="2" fill="#0c120b" stroke="#42503a"/><path fill="#aeb39c" d="M18 7a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM5 36c0-9 5-13 13-13s13 4 13 13Z"/><rect y="43" width="58" height="7" fill="#050805"/><rect y="43" width="53.4" height="7" fill="#4fd14a"/></g>
+        <g transform="translate(67 0)"><rect width="36" height="36" rx="2" fill="#0c120b" stroke="#42503a"/><path fill="#aeb39c" d="M18 7a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM5 36c0-9 5-13 13-13s13 4 13 13Z"/><rect y="43" width="58" height="7" fill="#050805"/><rect y="43" width="34.8" height="7" fill="#4fd14a"/></g>
+        <g transform="translate(134 0)"><rect width="36" height="36" rx="2" fill="#0c120b" stroke="#42503a"/><path fill="#aeb39c" d="M18 7a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM5 36c0-9 5-13 13-13s13 4 13 13Z"/><rect y="43" width="58" height="7" fill="#050805"/><rect y="43" width="22" height="7" fill="#e8a427"/></g>
+        <g transform="translate(201 0)"><rect width="36" height="36" rx="2" fill="#0c120b" stroke="#42503a"/><path fill="#aeb39c" d="M18 7a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM5 36c0-9 5-13 13-13s13 4 13 13Z"/><rect y="43" width="58" height="7" fill="#050805"/><rect y="43" width="48.1" height="7" fill="#4fd14a"/></g>
+        <g transform="translate(268 0)"><rect width="36" height="36" rx="2" fill="#0c120b" stroke="#4fd14a" stroke-width="2"/><path fill="#f3f0de" d="M18 7a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM5 36c0-9 5-13 13-13s13 4 13 13Z"/><rect y="43" width="58" height="7" fill="#050805"/><rect y="43" width="58" height="7" fill="#4fd14a"/><path fill="#4fd14a" d="M43 9h5V4h5v5h5v5h-5v5h-5v-5h-5Z"/></g>
+        <g transform="translate(335 0)"><rect width="36" height="36" rx="2" fill="#0c120b" stroke="#4fd14a" stroke-width="2"/><path fill="#f3f0de" d="M18 7a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM5 36c0-9 5-13 13-13s13 4 13 13Z"/><rect y="43" width="58" height="7" fill="#050805"/><rect y="43" width="58" height="7" fill="#4fd14a"/><path fill="#4fd14a" d="M43 9h5V4h5v5h5v5h-5v5h-5v-5h-5Z"/></g>
+      </g>
+    </g>
+    <rect width="1280" height="520" filter="url(#grain)" opacity=".07"/>
+  </g>
+</svg>

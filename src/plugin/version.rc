@@ -1,0 +1,38 @@
+// Version data of the two Windows plugins.
+// eng/build.cmd passes the launcher version. All Windows files of a build then
+// carry one product name and one product version, as code signing requires.
+#include <winver.h>
+
+#ifdef CAMPAIGN6_DEDICATED
+#define FILE_NAME "campaign6_server.dll"
+#define FILE_TEXT "Campaign6 L4D2 dedicated server plugin"
+#else
+#define FILE_NAME "campaign6.dll"
+#define FILE_TEXT "Campaign6 L4D2 game plugin"
+#endif
+#define QUOTE_(text) #text
+#define QUOTE(text) QUOTE_(text)
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION CAMPAIGN6_VERSION_COMMAS
+PRODUCTVERSION CAMPAIGN6_VERSION_COMMAS
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", FILE_TEXT
+            VALUE "FileVersion", QUOTE(CAMPAIGN6_VERSION)
+            VALUE "InternalName", FILE_NAME
+            VALUE "OriginalFilename", FILE_NAME
+            VALUE "ProductName", "Campaign6"
+            VALUE "ProductVersion", QUOTE(CAMPAIGN6_VERSION)
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

@@ -1,0 +1,149 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows · Steam client and SRCDS
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Windows PowerShell launchers
+        shell: powershell
+        run: |
+          foreach ($file in (git ls-files '*.ps1')) {
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path -LiteralPath $file).Path, [ref]$null, [ref]$errors)
+            if ($errors) { throw ($errors -join [Environment]::NewLine) }
+          }
+      - name: Test Windows shortcuts and the shared host profile
+        run: python -m unittest discover -v
+      - name: Build both DLLs and the launcher, then run the launcher tests
+        shell: powershell
+        run: .\eng\Package-Windows.ps1 -Step Build
+      # A code-signing step for build\windows-release\Campaign6.exe fits here.
+      # See docs/code-signing.md.
+      - name: Package the player ZIP
+        shell: powershell
+        run: .\eng\Package-Windows.ps1 -Step Package
+      - name: Verify player ZIP and standalone plugins against this build
+        run: python tests/check_package.py build/Campaign6-Windows.zip --compare-build --plugins
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-player
+          path: |
+            build/Campaign6-Windows.zip
+            build/campaign6.dll
+            build/campaign6_server.dll
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
+  linux:
+    name: Linux · SRCDS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check documentation links and anchors
+        run: python3 tests/check_links.py
+      - name: Check build and loopback test scripts
+        run: |
+          bash -n eng/build-linux.sh
+          bash -n tests/integration/linux-smoke.sh
+      - name: Install 32-bit compiler support
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends g++-multilib
+      - name: Run C++ tests, build and inspect the i386 plugin
+        run: |
+          bash eng/build-linux.sh
+          readelf -h build/campaign6_server.so | grep 'Class:.*ELF32'
+          readelf -h build/campaign6_server.so | grep 'Type:.*DYN'
+          readelf -h build/campaign6_server.so | grep 'Intel 80386'
+          nm -D --defined-only build/campaign6_server.so | grep ' CreateInterface$'
+          sha256sum build/campaign6_server.so
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-server
+          path: build/campaign6_server.so
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Publish player, plugins and source
+    if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-player
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux-server
+          digest-mismatch: error
+      - name: Verify standalone plugins and player ZIP, then archive tracked source
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          grep -Fx "[assembly: System.Reflection.AssemblyVersion(\"${TAG#v}.0\")]" src/launcher/Launcher.cs
+          grep -F "name=\"Campaign6.L4D2.Launcher\" version=\"${TAG#v}.0\"" src/launcher/app.manifest
+          python3 tests/check_package.py Campaign6-Windows.zip --plugins
+          for plugin in campaign6.dll campaign6_server.dll; do
+            objdump -p "$plugin" | grep -E '[[:space:]]CreateInterface$'
+          done
+          sha256sum --check --strict eng/linux-release.sha256
+          readelf -h campaign6_server.so | grep 'Intel 80386'
+          nm -D --defined-only campaign6_server.so | grep ' CreateInterface$'
+          git archive --format=zip --prefix=Campaign6/ -o "Campaign6-$TAG-source.zip" HEAD
+          sha256sum Campaign6-Windows.zip "Campaign6-$TAG-source.zip" \
+            campaign6.dll campaign6_server.dll campaign6_server.so > SHA256SUMS
+      - name: Attest release provenance
+        id: provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: SHA256SUMS
+      - name: Verify provenance against the release commit, tag and workflow
+        env:
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          while read -r digest file; do
+            gh attestation verify "$file" --bundle "$BUNDLE" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/build.yml" \
+              --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
+          done < SHA256SUMS
+      - name: Publish GitHub release
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --verify-tag --title "Campaign6 for Left 4 Dead 2 $TAG" \
+            --notes-file docs/release.md Campaign6-Windows.zip "Campaign6-$TAG-source.zip" \
+            campaign6.dll campaign6_server.dll campaign6_server.so SHA256SUMS

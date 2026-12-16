@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;padding:4% 5%;color:#ebece4;background:#121613;font:15px/1.45 Arial,sans-serif;border-top:4px solid #95bf66}
+h1{margin:0 0 15px;font:bold 24px/1.2 Arial,sans-serif;color:#fff}
+p{margin:0 0 12px}b{color:#b8dc8a}
+div{border-top:1px solid #415141;padding-top:10px;color:#bcc4b8;font-size:12px;letter-spacing:2px}
+</style></head><body>
+<h1>Stay together. Get everyone out.</h1>
+<p><b>Joining mid-chapter?</b> Give the game a few seconds to hand you a survivor. Bots fill the open slots.</p>
+<p><b>Check the team.</b> Hold Tab for the roster. Some survivors share a portrait, so check their names.</p>
+<div>CAMPAIGN6 &nbsp; / &nbsp; DEDICATED CO-OP</div>
+</body></html>

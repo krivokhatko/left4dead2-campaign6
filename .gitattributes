@@ -1,0 +1,19 @@
+* text=auto
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.rc text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+server/*.cfg text eol=lf
+*.sha256 text eol=lf
+*.yml text eol=lf
+*.svg text eol=lf
+*.md text eol=lf
+*.cs text eol=lf
+*.png binary
+*.jpg binary
+server/*.txt text eol=lf
+src/launcher/*.txt text eol=crlf
