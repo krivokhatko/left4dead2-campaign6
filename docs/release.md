@@ -1,6 +1,6 @@
 ## Play Left 4 Dead 2 with 3, 5 or 6 survivors
 
-[**Download Campaign6-Windows.zip**](https://github.com/krivokhatko/left4dead2-campaign6/releases/download/v1.0.0/Campaign6-Windows.zip) · [Player guide](https://github.com/krivokhatko/left4dead2-campaign6/blob/v1.0.0/README.md#play-on-windows) · [Dedicated servers](https://github.com/krivokhatko/left4dead2-campaign6/blob/v1.0.0/README.md#build-and-host)
+[**Download Campaign6-Windows.zip**](https://github.com/krivokhatko/left4dead2-campaign6/releases/download/v1.0.0/Campaign6-Windows.zip) · [Player guide](https://github.com/krivokhatko/left4dead2-campaign6/blob/main/docs/playing.md) · [Dedicated servers](https://github.com/krivokhatko/left4dead2-campaign6/blob/main/docs/dedicated-server.md)
 
 This is the first public Campaign6 release for **Left 4 Dead 2**. It is a separate download from [Campaign6 for the original Left 4 Dead](https://github.com/krivokhatko/left4dead-campaign6).
 
@@ -19,7 +19,7 @@ This is the first public Campaign6 release for **Left 4 Dead 2**. It is a separa
 
 ### What was tested
 
-Controlled bot tests verified idle and return, reviving the selected survivor, and six distinct passengers through the win event on **No Mercy**, **Crash Course** and **The Passing**. These were staged evacuations, not full campaigns with six human players. End credits still list four players per statistic. [Test details and limits](https://github.com/krivokhatko/left4dead2-campaign6/blob/v1.0.0/docs/testing.md)
+Controlled bot tests verified idle and return, reviving the selected survivor, and six distinct passengers through the win event on **No Mercy**, **Crash Course** and **The Passing**. These were staged evacuations, not full campaigns with six human players. End credits still list four players per statistic. [Test details and limits](https://github.com/krivokhatko/left4dead2-campaign6/blob/main/docs/testing.md)
 
 ### Choose your download
 

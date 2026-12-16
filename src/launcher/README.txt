@@ -45,9 +45,9 @@ EXIT
 Quit the game normally. The launcher removes its temporary plugin from
 left4dead2\addons when the game exits. Closing the launcher during play
 minimizes it instead. If interrupted, close the game, then launch the
-same version and exit normally to clean up. This also removes intact
-temporary invites left by version 0.1.2 or later. Edited files are left
-alone. Delete the extracted folder to remove the launcher.
+same version and exit normally. The launcher removes its own temporary
+files and leaves edited files alone. To remove the launcher, delete
+the extracted folder after the game closes.
 
 L4D2 may warn that Campaign6 prevents joining VAC-secured servers.
 That is expected in a private session (-insecure). Exit the game completely

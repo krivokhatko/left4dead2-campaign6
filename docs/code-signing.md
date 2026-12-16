@@ -3,7 +3,7 @@
 Campaign6 for Left 4 Dead 2 does not currently sign Windows executables
 or DLLs with Authenticode. Windows may show an unknown publisher. You can
 [verify the download](../SECURITY.md#verify-a-release) or
-[build from source](../README.md#build-and-host).
+[build from source](building.md).
 
 The [release workflow](../.github/workflows/build.yml) compiles the programs
 from a tagged commit. It checks the plugin inside the Windows ZIP against
@@ -15,7 +15,7 @@ No Valve game binaries are included.
 
 The launcher has no telemetry or automatic updater. The host chooses the
 address for the invite. The launcher can put the invite on the clipboard
-and pass it to the game. The [Windows server setup](../README.md#windows)
+and pass it to the game. The [Windows server setup](dedicated-server.md#windows)
 downloads SteamCMD and server files from Valve when you run it.
 
 Steam and Left 4 Dead 2 connect to Valve services and other players.

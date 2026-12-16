@@ -5,7 +5,7 @@ or email **krivokhatko@gmail.com**. Include the Campaign6 version, game build,
 component, impact and steps to reproduce without real credentials. Do not
 post an unresolved security problem in the public tracker.
 
-Use the latest release or `main` with the [supported Steam builds](docs/port.md).
+Use the latest release or `main` with the [supported Steam builds](docs/testing.md#supported-builds).
 Do not bypass version checks or disable antivirus to make a plugin load.
 
 ## Private games

@@ -20,12 +20,12 @@ logs, credentials or screenshots containing player details.
 
 | Area | Checks from the repository root |
 | --- | --- |
-| Windows plugins, launcher and player ZIP | [Build on Windows](README.md#windows), including the independent package and Python tests. |
+| Windows plugins, launcher and player ZIP | [Build on Windows](docs/building.md#windows), including the independent package and Python tests. |
 | Linux i386 server | `bash eng/build-linux.sh` and `bash -n tests/integration/linux-smoke.sh` on Ubuntu 24.04 with `g++-multilib`. |
 | Documentation | `python tests/check_links.py` from a Git checkout. |
 | Game behavior | [Integration tests](docs/testing.md#reproduce) with a separate game copy. Record the team size and distinguish bot tests from independent Steam clients. |
 
-For a new game build, [revalidate the interfaces](docs/port.md#updating-a-build)
+For a new game build, [revalidate the interfaces](docs/how-it-works.md#updating-a-build)
 before changing the pins. The first game's plugins are not compatible.
 
 ## Publishing a release
